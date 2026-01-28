@@ -1,0 +1,67 @@
+model:
+  d_model: 768
+  d_proj: 512
+  num_bins: 64
+
+  vit_model_name: 'facebook/vit-mae-base'
+  vit_freeze_backbone: true
+  vit_use_pretrained_mae: null
+
+  codet5_model_name: 'Salesforce/codet5p-220m'
+  codet5_freeze_backbone: true
+
+  fusion_type: 'cross_attention'
+  fusion_num_layers: 2
+  fusion_num_heads: 8
+
+  image_decoder_num_layers: 6
+  image_decoder_num_heads: 8
+
+  dropout: 0.1
+
+training:
+  task: 'autoconstraint'
+
+  batch_size: 16
+  gradient_accumulation_steps: 2
+  learning_rate: 1e-4
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+
+  num_epochs: 50
+  warmup_ratio: 0.1
+  lr_scheduler: 'cosine'
+
+  lambda_itc: 1.0
+  lambda_lm: 1.0
+  lambda_idl: 0.0
+
+  mixed_precision: 'fp16'
+
+  early_stopping_patience: 5
+
+data:
+  data_path: 'data/sketchgraphs_train.npy'
+  renders_dir: 'renders'
+
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+
+  image_size: 224
+  max_seq_length: 512
+
+  augment_rotation: false
+  augment_scale: false
+  augment_noise: 0.0
+
+  num_workers: 4
+  pin_memory: true
+
+output_dir: 'outputs'
+experiment_name: 'cadvlm_autoconstraint_v1'
+seed: 42
+
+use_wandb: true
+wandb_project: 'cad-vlm'
+log_every_n_steps: 50

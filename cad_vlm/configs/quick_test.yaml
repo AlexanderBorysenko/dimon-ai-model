@@ -1,0 +1,71 @@
+model:
+  d_model: 256
+  d_proj: 128
+  num_bins: 32
+
+  vit_model_name: 'facebook/vit-mae-base'
+  vit_freeze_backbone: false
+  vit_use_pretrained_mae: null
+
+  codet5_model_name: 'Salesforce/codet5p-220m'
+  codet5_freeze_backbone: false
+
+  fusion_type: 'concat'
+  fusion_num_layers: 1
+  fusion_num_heads: 4
+
+  image_decoder_num_layers: 2
+  image_decoder_num_heads: 4
+
+  dropout: 0.1
+
+training:
+  task: 'autocompletion'
+
+  batch_size: 4
+  gradient_accumulation_steps: 1
+  learning_rate: 1e-3
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+
+  num_epochs: 2
+  warmup_ratio: 0.1
+  lr_scheduler: 'cosine'
+
+  lambda_itc: 0.5
+  lambda_lm: 1.0
+  lambda_idl: 0.1
+
+  masking_ratio_min: 0.3
+  masking_ratio_max: 0.7
+  image_masking_ratio: 0.5
+
+  mixed_precision: 'no'
+
+  save_every_n_epochs: 1
+  early_stopping_patience: 10
+
+data:
+  data_path: 'data/sketchgraphs_train.npy'
+  renders_dir: 'renders'
+
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+
+  image_size: 224
+  max_seq_length: 128
+
+  augment_rotation: false
+  augment_scale: false
+  augment_noise: 0.0
+
+  num_workers: 0
+  pin_memory: false
+
+output_dir: 'outputs'
+experiment_name: 'quick_test'
+seed: 42
+
+use_wandb: false
+log_every_n_steps: 10

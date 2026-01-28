@@ -1,0 +1,82 @@
+model:
+  d_model: 768
+  d_proj: 512
+  num_bins: 64
+
+  vit_model_name: 'facebook/vit-mae-base'
+  vit_freeze_backbone: true
+  vit_use_pretrained_mae: null
+
+  codet5_model_name: 'Salesforce/codet5p-220m'
+  codet5_freeze_backbone: true
+
+  fusion_type: 'cross_attention'
+  fusion_num_layers: 2
+  fusion_num_heads: 8
+  fusion_num_queries: 32
+
+  image_decoder_num_layers: 6
+  image_decoder_num_heads: 8
+
+  dropout: 0.1
+  attention_dropout: 0.1
+
+training:
+  task: 'autocompletion'
+
+  batch_size: 16
+  gradient_accumulation_steps: 1
+  learning_rate: 1e-4
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+
+  num_epochs: 50
+  warmup_ratio: 0.1
+  lr_scheduler: 'cosine'
+
+  lambda_itc: 1.0
+  lambda_lm: 1.0
+  lambda_idl: 0.5
+
+  masking_ratio_min: 0.2
+  masking_ratio_max: 0.8
+  image_masking_ratio: 0.75
+
+  mixed_precision: 'fp16'
+
+  save_strategy: 'epoch'
+  save_total_limit: 3
+  save_every_n_epochs: 5
+  eval_strategy: 'epoch'
+
+  early_stopping_patience: 5
+  early_stopping_metric: 'val_loss'
+
+data:
+  data_path: 'data/sketchgraphs_train.npy'
+  renders_dir: 'renders'
+
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+
+  image_size: 224
+  max_seq_length: 512
+  normalize_mean: [0.485, 0.456, 0.406]
+  normalize_std: [0.229, 0.224, 0.225]
+
+  augment_rotation: true
+  augment_scale: true
+  augment_noise: 0.01
+
+  num_workers: 4
+  pin_memory: true
+  prefetch_factor: 2
+
+output_dir: 'outputs'
+experiment_name: 'cad_vlm'
+seed: 42
+
+use_wandb: true
+wandb_project: 'cad-vlm'
+log_every_n_steps: 50
